@@ -250,10 +250,10 @@ const SITUATIONS=[
  k:'Jonas’ ältere Schwester hat ihre Lehre abgebrochen und ist seit zwei Jahren ohne Anschlusslösung zu Hause. Die Mutter hat schlicht Angst.'},
 {id:4,t:'Der Klassenchat',s:'Der Vater von Mia schreibt im Eltern-Chat der Klasse, die Lehrperson habe die Klasse «offensichtlich nicht im Griff». Mehrere Eltern reagieren mit Daumen hoch.',
  k:'Mia wird seit Wochen von einer Gruppe ausgegrenzt und hat es nur zu Hause erzählt. Der Vater hat dir vor drei Wochen eine Mail geschickt – sie landete im Spam, er bekam nie eine Antwort.'},
-{id:5,t:'Der Klassenchat',s:'Der Vater von Mia schreibt im Eltern-Chat der Klasse, die Lehrperson habe die Klasse «offensichtlich nicht im Griff». Mehrere Eltern reagieren mit Daumen hoch.',
- k:'Der Vater sitzt im Elternrat und liegt seit Monaten mit der Schulleitung im Streit um die Tagesstrukturen. Den Chat nutzt er als Bühne. Mia geht es in der Klasse gut.'},
-{id:6,t:'Endlich eine gute Nachricht',s:'Noah, sonst sehr still, hat im Projekt richtig aufgedreht. Du willst das den Eltern mitteilen. Du kennst sie nur von einem Gespräch im letzten Jahr, in dem der Vater laut wurde.',
- k:'Der Vater hat inzwischen seine Stelle verloren. Noah schaut seither zu Hause viel zu den jüngeren Geschwistern.'},
+{id:5,t:'Chatgewitter',s:'Die Mutter von Nina nennt die Hausaufgaben im Eltern-Chat der Klasse eine «reine Zumutung». Innert Minuten stimmen ihr fünf andere Eltern zu.',
+ k:'Sie sitzt im Elternrat und liegt seit Monaten mit der Schulleitung im Streit um die Tagesstrukturen. Den Chat nutzt sie als Bühne. Nina selbst kommt mit den Hausaufgaben gut zurecht.'},
+{id:6,t:'Eine gute Nachricht',s:'Timo, sonst sehr still, hat im Projekt richtig aufgedreht. Du willst das den Eltern mitteilen. Du kennst sie nur von einem Gespräch im letzten Jahr, in dem der Vater laut wurde.',
+ k:'Der Vater hat inzwischen seine Stelle verloren. Timo schaut seither zu Hause viel zu den jüngeren Geschwistern.'},
 {id:7,t:'Die Übersetzerin',s:'Zum Gespräch über Aylins häufiges Zuspätkommen erscheinen die Eltern, die kaum Deutsch sprechen. Aylin (14) übersetzt.',
  k:'Aylin bringt jeden Morgen ihre kleinen Geschwister in den Kindergarten, weil die Mutter Frühschicht hat. Die Eltern wissen nicht, dass sie zu spät kommt – Aylin übersetzt geschönt.'},
 {id:8,t:'Die tägliche Mail',s:'Die Mutter von Luca schreibt dir fast täglich lange Mails: zu Hausaufgaben, zu einzelnen Noten, zur Sitzordnung.',
@@ -348,7 +348,7 @@ else{
 
  function home(){setColor('limette');show('hStart')}
  function start(){
-  if(mode==='rand'){ // Zufall, aber Doppelkarte (4/5) nicht direkt hintereinander
+  if(mode==='rand'){ // Zufall, die beiden Chat-Situationen (4/5) nicht direkt hintereinander
    do{order=shuffle(SITUATIONS.map(s=>s.id))}while(Math.abs(order.indexOf(4)-order.indexOf(5))<2)
   }else order=REC_ORDER.slice();
   idx=0;visited=[];wake();renderSit();
